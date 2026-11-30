@@ -118,7 +118,7 @@ endif()
 # the libraries of the family link, here and from a prefix alike.
 option(SPLICE_INSTALL "Install splice and its CMake package" ${PROJECT_IS_TOP_LEVEL})
 if(SPLICE_INSTALL)
-  cme_install_package(splice)
+  cme_install_package(splice ALIASES spl::splice)
 endif()
 
 if(SPLICE_TESTS)
