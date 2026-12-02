@@ -65,9 +65,10 @@ if(splice_fields STREQUAL "PFR")
   set(splice_depends DEPENDS "boost-pfr[modules]")
 endif()
 target_compile_features(splice PUBLIC cxx_std_23)
-target_compile_options(splice PUBLIC
-  $<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fconstexpr-steps=${SPLICE_CONSTEXPR_STEPS}>
-  $<$<AND:$<COMPILE_LANG_AND_ID:CXX,Clang>,$<VERSION_GREATER_EQUAL:$<CXX_COMPILER_VERSION>,23>>:-fno-experimental-new-constant-interpreter>)
+# Its constexpr flags.
+set(splice_constexpr_flags
+  "$<$<COMPILE_LANG_AND_ID:CXX,Clang,AppleClang>:-fconstexpr-steps=${SPLICE_CONSTEXPR_STEPS}>")
+target_compile_options(splice PUBLIC ${splice_constexpr_flags})
 # A variant's alternatives through tables outside a release build: the
 # build's time, not the program's.
 target_compile_definitions(splice PUBLIC
